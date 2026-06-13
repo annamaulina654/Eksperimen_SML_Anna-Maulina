@@ -1,0 +1,35 @@
+name: Automated Preprocessing
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  preprocessing:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.7"
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run Preprocessing
+        run: |
+          python preprocessing/automate_Anna-Maulina.py
+
+      - name: Upload Processed Dataset
+        uses: actions/upload-artifact@v4
+        with:
+          name: processed-dataset
+          path: data/processed/telco_churn_processed.csv
